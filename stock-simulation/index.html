@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10233f" />
+    <title>Stockroom — 株式取引シミュレーション</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#home" aria-label="Stockroom ホーム">
+          <span class="brand-mark">S</span>
+          <span><strong>stockroom</strong><small>STUDENT SIMULATION</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="メインメニュー">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">◫</span>ダッシュボード</button>
+          <button class="nav-item" data-view="trade"><span class="nav-icon">↗</span>株を売買する</button>
+          <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>取引履歴</button>
+          <button class="nav-item" data-view="ranking"><span class="nav-icon">♧</span>ランキング</button>
+          <div class="workspace-label nav-section-label">運営</div>
+          <button class="nav-item" data-view="admin"><span class="nav-icon">⚙</span>管理者メニュー</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="admin-card"><span class="admin-dot"></span><div><strong>運営ステータス</strong><small id="periodStatus">取引期間中</small></div><span class="chevron">⌄</span></div>
+          <button class="profile-button"><span class="avatar">佐</span><span class="profile-copy"><strong>佐藤 花子</strong><small>参加者アカウント</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="メニュー">☰</button>
+          <div class="breadcrumb">マイページ <span>/</span> <strong id="crumb">ダッシュボード</strong></div>
+          <div class="top-actions"><span class="market-pill"><i></i> シミュレーション稼働中</span><button class="icon-button" aria-label="通知">♧<b></b></button><span class="top-avatar">佐</span></div>
+        </header>
+        <div class="content" id="content"></div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="tradeDialog" class="trade-dialog">
+      <form method="dialog" id="tradeForm">
+        <div class="dialog-top"><div><div class="eyebrow">注文内容</div><h2 id="dialogTitle">株を買う</h2></div><button class="close-button" value="cancel" aria-label="閉じる">×</button></div>
+        <label class="field-label" for="stockCode">証券コード</label>
+        <div class="input-with-action"><input id="stockCode" inputmode="numeric" maxlength="5" placeholder="例：7203" required /><button type="button" id="lookupButton" class="text-action">銘柄を確認</button></div>
+        <div class="stock-preview" id="stockPreview"><span class="preview-icon">⌕</span><span>銘柄コードを入力してください</span></div>
+        <label class="field-label" for="shares">注文株数</label>
+        <div class="input-with-suffix"><input id="shares" type="number" min="100" step="100" value="100" required /><span>株</span></div>
+        <div class="order-summary"><span>約定予定価格</span><strong id="estimatedPrice">—</strong><span>注文締切後、管理者が登録した終値で処理されます</span></div>
+        <div class="dialog-actions"><button class="button secondary" value="cancel">戻る</button><button class="button primary" id="submitTrade" value="default">注文を確定</button></div>
+      </form>
+    </dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>

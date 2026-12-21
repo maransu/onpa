@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stock-simulation-school",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stock-simulation",
+      "database_id": "SET_AFTER_D1_CREATION",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BACKUPS",
+      "bucket_name": "stock-simulation-backups"
+    }
+  ],
+  "triggers": {
+    "crons": ["20 15 * * *"]
+  }
+}
